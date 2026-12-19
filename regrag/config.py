@@ -1,0 +1,16 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Each field is read from the environment variable of the same name, or from .env."""
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    database_url: str
+    llm_base_url: str
+    llm_model: str
+    llm_api_key: str = ""
+    refusal_threshold: float = 0.0  # placeholder; tuned in Task 7
+
+
+settings = Settings()
