@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Question answering over RBI Master Directions with verifiable citations"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "docling>=2.159.1",
     "numpy>=2.5.5",
     "pgvector>=0.5.1",
     "psycopg[binary]>=3.3.10",
