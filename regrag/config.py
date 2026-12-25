@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     llm_base_url: str
     llm_model: str
     llm_api_key: str = ""
-    refusal_threshold: float = 0.0  # placeholder; tuned in Task 7
+    refusal_threshold: float = 0.0  # placeholder; tuned later
 
 
 settings = Settings()
