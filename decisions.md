@@ -29,3 +29,13 @@ Each entry: what we chose, why, and the number or problem behind it.
 - **Limit:** 7 chunks are over the embedding model's 512-token limit, all large tables or forms, the biggest 2,915 tokens. Only their first 512 tokens are embedded. Keyword search still sees all of the text.
 - **Token counts use the embedding model's own tokenizer**, not a word count, because that is the limit that matters.
 - **Questions get the instruction the model's authors recommend** ("Represent this sentence for searching relevant passages: "). The library does not add it.
+
+## Task 4-5: Vector search and the first measurement
+- **Questions:** 30 hand-written, each checked against the parsed text. 20 for tuning, 10 locked. Types: exact lookup, table value, multi-section, everyday wording and unanswerable (7 in total). Every answer has a gold page and a short expected answer.
+- **Cut:** no "withdrawn rule" questions. All three documents are current, so there is nothing withdrawn to test.
+- **A hit counts** if it is from the right document and its page range covers a gold page. For multi-section questions, one gold page is enough, so Recall flatters them.
+- **v0 (vector only), tuning set, 15 answerable:** Recall@1 0.733, Recall@5 0.867, Recall@10 0.933, MRR 0.786. Median search time 10 ms.
+- **Misses:**
+  - t05, "What does paragraph 36D require...": the exact paragraph number failed, as predicted. To the model, "36D" carries almost no meaning.
+  - t20, "lending app... cancel without penalty": everyday wording did not match "cooling-off period". Right page at rank 6-10.
+- **Warning:** 15 questions is a small sample. One question moves Recall by 0.067.
