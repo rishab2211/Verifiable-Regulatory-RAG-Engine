@@ -39,3 +39,19 @@ Each entry: what we chose, why, and the number or problem behind it.
   - t05, "What does paragraph 36D require...": the exact paragraph number failed, as predicted. To the model, "36D" carries almost no meaning.
   - t20, "lending app... cancel without penalty": everyday wording did not match "cooling-off period". Right page at rank 6-10.
 - **Warning:** 15 questions is a small sample. One question moves Recall by 0.067.
+
+## Task 5: Keyword search and fusion (v1)
+- **Keyword search uses OR, not AND.** With AND, the 36D question ("paragraph & 36d & requir & borrow") matched 0 of 198 chunks.
+- **Postgres' `ts_rank_cd` failed us.** It weighs every word the same, so common words outvoted rare ones. "nbfc" is in 135 of 198 chunks, "36d" in only 2. With it, hybrid search *lost* the doubtful-asset table (t06) and MRR fell from 0.786 to 0.619.
+- **Tried on the tuning set:** ignoring words in more than half the chunks, plus a length penalty, got Recall@5 1.0 but MRR 0.688, and the plain 36D question still failed.
+- **Chosen: rare words count more.** Each matching word adds ln(chunks / chunks containing it), the IDF part of BM25. Keyword search alone: Recall@5 1.0, MRR 0.828, 1 ms.
+- **Fusion:** reciprocal rank fusion, k = 60, 20 results from each search. It uses positions only, because vector scores (0 to 1) and keyword scores (no fixed range) cannot be added.
+
+| Version, tuning set (15) | R@1 | R@5 | R@10 | MRR |
+|---|---|---|---|---|
+| v0 vector only | 0.733 | 0.867 | 0.933 | 0.786 |
+| keyword only (IDF) | 0.733 | 1.0 | 1.0 | 0.828 |
+| v1 hybrid (RRF) | 0.733 | 0.933 | 1.0 | 0.842 |
+
+- **What broke:** fusion lost t05 (paragraph 36D). It was 1st and 2nd in keyword search but missing from vector search's top 20, so it fused to 8th. Chunks that both searches ranked moderately beat it. This is the known weakness of RRF: it rewards agreement. A reranker that reads each chunk with the question should fix it (v2).
+- **Honest read:** v1 beats v0 on MRR and ties keyword-only on Recall@10, but 15 questions are too few to rank keyword-only and hybrid. Hybrid is kept because everyday wording (vector's strength) and exact numbers (keyword's strength) both appear in real questions.
