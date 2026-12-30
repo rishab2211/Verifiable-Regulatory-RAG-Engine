@@ -18,3 +18,14 @@ Each entry: what we chose, why, and the number or problem behind it.
   - Merged cells are repeated. One form on page 34 of `responsible-business-conduct` becomes 24,000 characters.
   - Tables that cross a page break are split in two, and the second half loses its header row (`responsible-business-conduct` pages 12-13).
   - Some tables have no header, so the first data row is treated as one (`irac` page 13).
+
+## Task 3: Chunking and loading
+- **Result:** 198 chunks from 116 pages, median about 200 tokens. Loading all three documents takes about 10 seconds.
+- **Chunks never cross a section.** A new heading always starts a new chunk, and every chunk stores its section path, such as `Chapter II > C. Provisioning Requirements`. The path is also embedded with the text.
+- **Tables stay whole.** Half a table is worse than none, because the numbers lose their row labels.
+- **Long paragraphs are split at sentence ends, not mid-sentence.**
+- **Tables of contents are dropped** (any line with five or more dots in a row). They name every topic but answer nothing.
+- **Bug found by looking at the data:** the parser marked "30. Project Finance" as a section heading. Paragraphs 31 and 32 (doubtful assets) were then labelled Project Finance. Numbered paragraph titles are now treated as text, which also merged 6 small chunks.
+- **Limit:** 7 chunks are over the embedding model's 512-token limit, all large tables or forms, the biggest 2,915 tokens. Only their first 512 tokens are embedded. Keyword search still sees all of the text.
+- **Token counts use the embedding model's own tokenizer**, not a word count, because that is the limit that matters.
+- **Questions get the instruction the model's authors recommend** ("Represent this sentence for searching relevant passages: "). The library does not add it.

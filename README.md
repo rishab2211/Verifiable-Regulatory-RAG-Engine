@@ -8,7 +8,7 @@ A question-answering system for Reserve Bank of India (RBI) Master Directions. T
 | --- | --- |
 | Parse PDFs into headings, text and tables, with page numbers | Done |
 | Postgres schema for documents, pages and searchable chunks | Done |
-| Split documents into chunks and load them into the database | Planned |
+| Split documents into chunks and load them into the database | Done |
 | Vector and keyword search | Planned |
 | Answers with citations | Planned |
 | Check citations against the page text | Planned |
