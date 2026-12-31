@@ -7,17 +7,16 @@ from openai import OpenAI
 from regrag.config import settings
 
 
-def ask(messages: list[ChatCompletionMessageParam], **options) -> str:
+def ask(messages: list[ChatCompletionMessageParam], model : str | None = None, **options) -> str:
     client = OpenAI(
         base_url=settings.llm_base_url,
         api_key=settings.llm_api_key,
         timeout=30,
-        max_retries=2,
-        
+        max_retries=2
           
     )
     response = client.chat.completions.create(
-        model=settings.llm_model,
+        model=model or settings.llm_model,
         messages=messages,
         temperature=0, # we want deterministic answers
         **options
@@ -26,6 +25,6 @@ def ask(messages: list[ChatCompletionMessageParam], **options) -> str:
     print(f"tokens in: {usage.prompt_tokens}, tokens out: {usage.completion_tokens}")
     return response.choices[0].message.content
 
-def ask_json(messages: list[ChatCompletionMessageParam]) -> str:
+def ask_json(messages: list[ChatCompletionMessageParam], model: str | None = None) -> str:
     """Same as ask, but the model must reply with valid JSON."""
-    return ask(messages, response_format={"type": "json_object"})
+    return ask(messages, model=model, response_format={"type": "json_object"})
