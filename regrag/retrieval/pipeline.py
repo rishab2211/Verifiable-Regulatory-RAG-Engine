@@ -8,15 +8,15 @@ from regrag.retrieval.vector import Hit, search_vector
 POOL = 20  # how many each search contributes before fusing
 
 
-def retrieve(conn, query: str, version: str = "v0", top_n: int = 5) -> list[Hit]:
+def retrieve(conn, query: str, version: str = "v0", top_n: int = 5,
+             table: str = "chunks") -> list[Hit]:
     if version == "v0":  # meaning only
-        return search_vector(conn, query, k=top_n)
+        return search_vector(conn, query, k=top_n, table=table)
     if version == "kw":  # words only, for comparison
-        return search_keyword(conn, query, k=top_n)
+        return search_keyword(conn, query, k=top_n, table=table)
+    both = [search_vector(conn, query, POOL, table), search_keyword(conn, query, POOL, table)]
     if version == "v1":  # meaning + words, fused by rank
-        fused = rrf([search_vector(conn, query, POOL), search_keyword(conn, query, POOL)])
-        return fused[:top_n]
+        return rrf(both)[:top_n]
     if version == "v2":  # both searches collect candidates; the cross-encoder picks the order
-        candidates = rrf([search_vector(conn, query, POOL), search_keyword(conn, query, POOL)])
-        return rerank(query, candidates, top_n=top_n)
+        return rerank(query, rrf(both), top_n=top_n)
     raise ValueError(f"unknown version: {version}")

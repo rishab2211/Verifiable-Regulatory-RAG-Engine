@@ -37,16 +37,17 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default="v0")
     parser.add_argument("--set", default="tune", choices=["tune", "locked"])
+    parser.add_argument("--table", default="chunks")
     args = parser.parse_args()
 
     # Retrieval is only scored on questions that have a right page.
     questions = [q for q in load_questions(args.set) if q["answerable"]]
     rows, timings = [], []
     with get_conn() as conn:
-        retrieve(conn, "warm up", args.version)  # load models before timing
+        retrieve(conn, "warm up", args.version, table=args.table)  # load models before timing
         for q in questions:
             start = time.perf_counter()
-            hits = retrieve(conn, q["question"], args.version, top_n=K)
+            hits = retrieve(conn, q["question"], args.version, top_n=K, table=args.table)
             timings.append((time.perf_counter() - start) * 1000)
             rows.append({
                 "id": q["id"], "type": q["type"],
@@ -68,7 +69,8 @@ def main() -> None:
         "median_ms": round(statistics.median(timings), 1),
         "questions": rows,
     }
-    out = Path(f"evals/results/retrieval_{args.version}_{args.set}.json")
+    suffix = "" if args.table == "chunks" else f"_{args.table}"
+    out = Path(f"evals/results/retrieval_{args.version}_{args.set}{suffix}.json")
     out.write_text(json.dumps(result, indent=1))
 
     print(f"{args.version} on {args.set} ({len(rows)} answerable questions), "

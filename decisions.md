@@ -114,3 +114,18 @@ Each entry: what we chose, why, and the number or problem behind it.
 - **Now:** if any quote fails, the whole answer becomes "not found". A compliance user should never see a claim whose proof failed. Rejected quotes are saved for debugging.
 - **Cost:** some correct answers will be refused when the model mis-copies a quote. In this run nothing was refused (wrong refusals 0/15, citations 28/28). In an earlier run with the same prompt, t08 had one failed quote and would have been refused.
 - **Not fully repeatable:** at temperature 0 the same prompt still gave different quotes for t08 in two runs, so one run is not enough evidence.
+
+## Extra 1: Chunking experiment
+- **Setup:** the same 3 documents cut naively every 500 tokens, ignoring headings and tables, into a separate table `chunks_fixed`. The same search, questions and metrics. Tables of contents are dropped in both, so only the chunking differs.
+- **Result:** 95 naive chunks (about 495 tokens each) against 198 careful ones (about 230).
+
+| Tuning set (15) | Careful R@5 | Naive R@5 | Careful MRR | Naive MRR |
+|---|---|---|---|---|
+| v0 | 0.867 | 0.933 | 0.786 | 0.828 |
+| v1 | 0.933 | 1.0 | 0.842 | 0.839 |
+| v2 | 1.0 | 1.0 | 0.967 | 0.847 |
+
+- **Why naive Recall looks good:** bigger chunks cover more pages, so "the gold page is in the top 5" is easier to meet. Most naive chunks span two pages.
+- **Why careful wins:** with v2, the right page is ranked first in 14 of 15 questions against 11 of 15. The reranker reads at most 512 tokens including the question, so it never sees the end of a 495-token chunk. Careful chunks also halve the tokens sent to the model, and v2 is faster (0.95 s against 1.6 s).
+- **Decision:** keep section-aware chunks.
+- **Flaw in the experiment:** chunk size and chunk structure changed together. A fairer test would compare at an equal amount of returned text, or use naive chunks of about 230 tokens.
