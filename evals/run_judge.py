@@ -2,6 +2,7 @@
 
     uv run python -m evals.run_judge --set tune
 """
+from openai import APIError
 
 import argparse
 import json
@@ -30,6 +31,16 @@ HUMAN_LABELS = {
 }
 SECONDS_BETWEEN_CALLS = 4
 
+def judge_with_retries(question: str, answer: str, quotes: list[str]):
+    """The judge server is sometimes busy (503). Wait and try again, longer each time."""
+    for wait in (20, 40, 80):
+        try:
+            return judge(question, answer, quotes)
+        except APIError as e:
+            print(f"      judge busy ({type(e).__name__}), waiting {wait}s...")
+            time.sleep(wait)
+    return judge(question, answer, quotes)  # last try: if this fails, let it crash
+
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -43,7 +54,7 @@ def main() -> None:
     rows = []
     for r in answered:
         quotes = [c["quote"] for c in r["citations"]]
-        v = judge(questions[r["id"]], r["answer"], quotes)
+        v = judge_with_retries(questions[r["id"]], r["answer"], quotes)
         rows.append({"id": r["id"], **v.model_dump()})
         flag = "" if v.faithful and v.relevant else "   <-- FAIL"
         print(f"{r['id']}  faithful={v.faithful!s:5}  relevant={v.relevant!s:5}{flag}")

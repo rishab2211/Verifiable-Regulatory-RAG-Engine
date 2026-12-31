@@ -7,11 +7,11 @@ from openai import OpenAI
 from regrag.config import settings
 
 
-def ask(messages: list[ChatCompletionMessageParam], model : str | None = None, **options) -> str:
+def ask(messages: list[ChatCompletionMessageParam], model: str | None = None, timeout: float = 30, **options) -> str:
     client = OpenAI(
         base_url=settings.llm_base_url,
         api_key=settings.llm_api_key,
-        timeout=30,
+        timeout=timeout,
         max_retries=2
           
     )
@@ -25,6 +25,6 @@ def ask(messages: list[ChatCompletionMessageParam], model : str | None = None, *
     print(f"tokens in: {usage.prompt_tokens}, tokens out: {usage.completion_tokens}")
     return response.choices[0].message.content
 
-def ask_json(messages: list[ChatCompletionMessageParam], model: str | None = None) -> str:
+def ask_json(messages: list[ChatCompletionMessageParam], model: str | None = None, timeout: float = 30) -> str:
     """Same as ask, but the model must reply with valid JSON."""
-    return ask(messages, model=model, response_format={"type": "json_object"})
+    return ask(messages, model=model, timeout=timeout, response_format={"type": "json_object"})

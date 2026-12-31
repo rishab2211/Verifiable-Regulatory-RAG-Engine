@@ -2,7 +2,7 @@ from regrag.judge import Verdict, judge
 
 
 def test_verdict_is_read_from_a_messy_reply():
-    def fake(messages, model=None):
+    def fake(messages, model=None, timeout=None):
         return ('<thought>The quote says shall.</thought>'
                 '{"faithful": false, "faithful_reason": "shall became may", '
                 '"relevant": true, "relevant_reason": "answers the question"}')
@@ -15,7 +15,7 @@ def test_verdict_is_read_from_a_messy_reply():
 def test_judge_sees_question_answer_and_every_quote():
     seen = []
 
-    def spy(messages, model=None):
+    def spy(messages, model=None, timeout=None):
         seen.append(messages[0]["content"])
         return '{"faithful": true, "faithful_reason": "", "relevant": true, "relevant_reason": ""}'
 

@@ -45,5 +45,6 @@ def judge(question: str, answer: str, quotes: list[str], ask_model: Callable = a
     prompt = (f"{JUDGE_INSTRUCTIONS}\n\nQuestion: {question}\n\n"
               f"Answer: {answer}\n\nQuotes:\n{quote_lines}")
     # One user message, no system message: some Gemma models reject system messages.
-    reply = ask_model([{"role": "user", "content": prompt}], model=settings.judge_model)
+    # The judge thinks before answering; long answers can take ~40 s, so allow 120 s.
+    reply = ask_model([{"role": "user", "content": prompt}], model=settings.judge_model, timeout=120)
     return Verdict.model_validate(extract_json(reply))
