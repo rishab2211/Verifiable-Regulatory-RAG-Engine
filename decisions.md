@@ -78,3 +78,13 @@ Each entry: what we chose, why, and the number or problem behind it.
 | v2 hybrid + reranker | 0.933 | 1.0 | 0.967 |
 
 - **Only question not ranked first:** t03 (PCE limit). Rank 1 is page 45, which also discusses PCE limits (20 per cent of Tier 1 capital); the gold page 43 is second.
+
+
+## Step 13: Answers on the tuning set
+- **Result:** correct refusals 5/5, wrong refusals 0/15, citations passing the check 22/22, right page cited 15/15. Answers took 2.4 to 6.2 seconds; only t11 went over the 6-second target. Each answer used about 1,500 tokens in and 120 out.
+- **Two layers of refusal:** the -6 cut-off refused only the repo-rate question, before any model call: no tokens, 1.3 seconds. The model refused the other four unanswerable questions itself, including cryptocurrency, which the reranker had scored higher than four answerable questions.
+- **Hand check of 3 answers:** t06 and t20 are faithful. t12 is not:
+  - It changed "shall be adopted" to "may be adopted", turning a rule into an option.
+  - It never gave the LTV numbers (85, 80 and 75 per cent), only said they are "in a table", because the table chunk was not in the top 5.
+  - The citation check passed both quotes, because it checks that the quote is real, not that the answer's own sentences match it. Right page cited also missed it.
+- **Caveat:** all settings (keyword weighting, reranker, the -6 cut-off) were chosen by looking at these 20 questions, so the scores are likely too optimistic. The 10 locked questions are the honest test. "Right page cited" measures where quotes come from, not whether the answer is correct; an LLM judge for faithfulness and relevance is needed.
