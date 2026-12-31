@@ -27,3 +27,4 @@ class Answer(BaseModel):
     answer: str
     citations: list[Citation]
     dropped: int = 0  # how many of the model's citations failed the check
+    dropped_quotes: list[str] = []  # the quotes that failed the check, for debugging

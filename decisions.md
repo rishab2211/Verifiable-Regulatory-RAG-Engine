@@ -107,3 +107,10 @@ Each entry: what we chose, why, and the number or problem behind it.
 - **Trade-off:** stricter quoting made t20 faithful but dropped the processing-fee detail.
 - **Judge vs human, 6 answers:** faithfulness 5/6 agree, relevance 4/6. The judge passed all 15 answers on relevance, so its relevance score is not reported.
 - **Labels are tied to one version of the answers.** Regenerating the answers made 3 of the 6 labels stale.
+
+
+## Step 17: One failed quote refuses the whole answer
+- **Before:** the checker dropped a failed quote but kept the sentence it supported. In one run, t08 said "1.25 per cent" with the proof of that number thrown away.
+- **Now:** if any quote fails, the whole answer becomes "not found". A compliance user should never see a claim whose proof failed. Rejected quotes are saved for debugging.
+- **Cost:** some correct answers will be refused when the model mis-copies a quote. In this run nothing was refused (wrong refusals 0/15, citations 28/28). In an earlier run with the same prompt, t08 had one failed quote and would have been refused.
+- **Not fully repeatable:** at temperature 0 the same prompt still gave different quotes for t08 in two runs, so one run is not enough evidence.

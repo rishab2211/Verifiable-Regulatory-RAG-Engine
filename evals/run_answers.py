@@ -41,6 +41,7 @@ def main() -> None:
                 "kept": len(a.citations), "dropped": a.dropped,
                 "gold_page_cited": cites_gold_page(a, q["gold"]),
                 "citations": [c.model_dump() for c in a.citations],
+                "dropped_quotes": a.dropped_quotes,
             })
             print(f"{q['id']}  {a.status:10}  kept {len(a.citations)} dropped {a.dropped}  "
                   f"{seconds:.1f}s  {q['question'][:50]}")

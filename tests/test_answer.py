@@ -53,3 +53,13 @@ def test_broken_json_is_retried_once_then_refused():
         a = answer_question(conn, QUESTION, ask_model=broken)
     assert a.status == "not_found"
     assert len(calls) == 2  # first try + one retry
+
+
+def test_one_bad_quote_refuses_the_whole_answer():
+    a = answer_with('{"status": "answered", "answer": "30 per cent of the secured portion.", '
+                    '"citations": ['
+                    '{"source": 1, "quote": "One to three years | 30"}, '
+                    '{"source": 1, "quote": "This sentence is not in the document at all"}]}')
+    assert a.status == "not_found"
+    assert a.citations == []
+    assert a.dropped_quotes == ["This sentence is not in the document at all"]

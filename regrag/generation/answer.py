@@ -46,21 +46,22 @@ def answer_question(conn, question: str, ask_model: Callable = ask_json) -> Answ
         return Answer(status="not_found", answer=NOT_FOUND_TEXT, citations=[])
 
     # 2. Check every citation in plain code. Keep only the ones we can prove.
-    citations, dropped = [], 0
+    citations: list[Citation] = []
+    dropped_quotes: list[str] = []
     for c in model_answer.citations:
         if c.source > len(hits):
-            dropped += 1
+            dropped_quotes.append(c.quote)
             continue
         hit = hits[c.source - 1]  # source 1 is hits[0]
         pages = get_pages(conn, hit.document_id, hit.page_start, hit.page_end)
         page = find_page(c.quote, pages)
         if page is None:
-            dropped += 1
+            dropped_quotes.append(c.quote)
             continue
         citations.append(Citation(document_id=hit.document_id, page=page, quote=c.quote))
 
-    # 3. No proof, no answer.
-    if not citations:
-        return Answer(status="not_found", answer=NOT_FOUND_TEXT, citations=[], dropped=dropped)
-    return Answer(status="answered", answer=model_answer.answer,
-                  citations=citations, dropped=dropped)
+    # 3. Every claim needs proof: if any quote failed, or none survived, show nothing.
+    if dropped_quotes or not citations:
+        return Answer(status="not_found", answer=NOT_FOUND_TEXT, citations=[],
+                      dropped=len(dropped_quotes), dropped_quotes=dropped_quotes)
+    return Answer(status="answered", answer=model_answer.answer, citations=citations)
