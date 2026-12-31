@@ -36,3 +36,7 @@ CREATE TABLE chunks (
 CREATE INDEX chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops);
 CREATE INDEX chunks_tsv_idx ON chunks USING gin (tsv);
 CREATE INDEX chunks_document_idx ON chunks (document_id);
+
+
+-- Naive 500-token chunks, only for the chunking experiment.
+CREATE TABLE chunks_fixed (LIKE chunks INCLUDING ALL);
