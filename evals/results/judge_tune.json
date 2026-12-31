@@ -1,0 +1,107 @@
+[
+ {
+  "id": "t01",
+  "faithful": true,
+  "faithful_reason": "The answer directly matches the information provided in the quote.",
+  "relevant": true,
+  "relevant_reason": "The answer provides a direct response to the specific question asked."
+ },
+ {
+  "id": "t02",
+  "faithful": false,
+  "faithful_reason": "The answer adds a claim regarding NBFCs being able to set more conservative limits which is not supported by the provided quote.",
+  "relevant": true,
+  "relevant_reason": "The answer directly provides the specific ceiling amount requested in the question."
+ },
+ {
+  "id": "t03",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the specific percentage and condition stated in the quote.",
+  "relevant": true,
+  "relevant_reason": "The answer directly provides the specific limit requested in the question."
+ },
+ {
+  "id": "t04",
+  "faithful": true,
+  "faithful_reason": "The answer is a direct reflection of the provided quote without any added or altered information.",
+  "relevant": true,
+  "relevant_reason": "The answer directly responds to the question asked."
+ },
+ {
+  "id": "t05",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the specific provision and percentage mentioned in the provided quote.",
+  "relevant": true,
+  "relevant_reason": "The answer directly addresses the question by stating the requirement of paragraph 36D."
+ },
+ {
+  "id": "t06",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the information provided in the quotes regarding the provision for assets doubtful for one to three years.",
+  "relevant": true,
+  "relevant_reason": "The answer directly provides the required provision for the specific timeframe mentioned in the question."
+ },
+ {
+  "id": "t07",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the condition and percentage provided in the quotes.",
+  "relevant": true,
+  "relevant_reason": "The answer directly provides the LTV ratio for the specific loan amount requested by applying the provided rule."
+ },
+ {
+  "id": "t08",
+  "faithful": false,
+  "faithful_reason": "The provided quote does not explicitly state which value corresponds to the construction phase.",
+  "relevant": true,
+  "relevant_reason": "The answer directly addresses the question regarding the provision rate for CRE project finance."
+ },
+ {
+  "id": "t09",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the specific range and percentage provided in the quote.",
+  "relevant": true,
+  "relevant_reason": "The answer correctly identifies the provisioning rule that applies to the 18-month timeframe requested."
+ },
+ {
+  "id": "t10",
+  "faithful": false,
+  "faithful_reason": "The answer adds the specific condition 'For a hire purchase or leased asset' which is not present in the provided quotes.",
+  "relevant": true,
+  "relevant_reason": "The answer provides both the definition of a sub-standard asset and the requirement for provisioning as requested."
+ },
+ {
+  "id": "t11",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the specific percentages provided in the quotes for both NBFC-BL and NBFC-ML.",
+  "relevant": true,
+  "relevant_reason": "The answer directly compares the standard asset provisions for both categories as requested by the question."
+ },
+ {
+  "id": "t12",
+  "faithful": true,
+  "faithful_reason": "All claims regarding LTV ratios and reserve price percentages are directly supported by the provided quotes.",
+  "relevant": true,
+  "relevant_reason": "The answer directly addresses both parts of the question regarding LTV limits and auction reserve prices."
+ },
+ {
+  "id": "t18",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the requirement stated in the quote regarding compensation for lost collateral.",
+  "relevant": true,
+  "relevant_reason": "The answer directly addresses whether the NBFC is required to compensate the borrower for lost pledged items."
+ },
+ {
+  "id": "t19",
+  "faithful": true,
+  "faithful_reason": "The answer accurately paraphrases the provided quote without adding any external information or changing the specified timeframe.",
+  "relevant": true,
+  "relevant_reason": "The answer directly provides the specific timeframe requested by the user regarding the return of property documents."
+ },
+ {
+  "id": "t20",
+  "faithful": false,
+  "faithful_reason": "The answer adds a condition regarding disclosure in the KFS that is not present in the provided quotes.",
+  "relevant": true,
+  "relevant_reason": "The answer directly addresses the user's question about canceling a digital loan and the associated costs."
+ }
+]

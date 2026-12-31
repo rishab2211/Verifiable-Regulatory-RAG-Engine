@@ -1,0 +1,73 @@
+"""Judge saved answers with a second model, and compare it with human labels.
+
+    uv run python -m evals.run_judge --set tune
+"""
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+from evals.run_retrieval import load_questions
+from regrag.judge import judge
+
+# # Your own verdicts from Step 14: (faithful, relevant)
+# HUMAN_LABELS = {
+#     "t06": (True, True),
+#     "t12": (False, False),
+#     "t20": (True, True),
+# }
+
+# Human verdicts: (faithful, relevant). t20 was relabelled after the judge
+# pointed out an unquoted claim we had missed.
+HUMAN_LABELS = {
+    "t02": (False, True),
+    "t06": (True, True),
+    "t08": (False, True),
+    "t10": (False, False),
+    "t12": (False, False),
+    "t20": (False, True),
+}
+SECONDS_BETWEEN_CALLS = 4
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--set", default="tune", choices=["tune", "locked"])
+    args = parser.parse_args()
+
+    questions = {q["id"]: q["question"] for q in load_questions(args.set)}
+    saved = json.loads(Path(f"evals/results/answers_{args.set}.json").read_text())
+    answered = [r for r in saved["questions"] if r["status"] == "answered"]
+
+    rows = []
+    for r in answered:
+        quotes = [c["quote"] for c in r["citations"]]
+        v = judge(questions[r["id"]], r["answer"], quotes)
+        rows.append({"id": r["id"], **v.model_dump()})
+        flag = "" if v.faithful and v.relevant else "   <-- FAIL"
+        print(f"{r['id']}  faithful={v.faithful!s:5}  relevant={v.relevant!s:5}{flag}")
+        if not (v.faithful and v.relevant):
+            print(f"      faithful: {v.faithful_reason}")
+            print(f"      relevant: {v.relevant_reason}")
+        time.sleep(SECONDS_BETWEEN_CALLS)
+
+    n = len(rows)
+    print(f"\nFaithful: {sum(r['faithful'] for r in rows)}/{n}   "
+          f"Relevant: {sum(r['relevant'] for r in rows)}/{n}")
+
+    # Does the judge agree with the human?
+    agree = 0
+    for r in rows:
+        if r["id"] in HUMAN_LABELS:
+            same = (r["faithful"], r["relevant"]) == HUMAN_LABELS[r["id"]]
+            agree += same
+            print(f"  {r['id']}: judge {(r['faithful'], r['relevant'])}  "
+                  f"human {HUMAN_LABELS[r['id']]}  {'agree' if same else 'DISAGREE'}")
+    print(f"Agreement with human labels: {agree}/{len(HUMAN_LABELS)}")
+
+    Path(f"evals/results/judge_{args.set}.json").write_text(json.dumps(rows, indent=1))
+
+
+if __name__ == "__main__":
+    main()
