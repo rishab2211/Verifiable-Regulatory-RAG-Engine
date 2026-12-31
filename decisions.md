@@ -88,3 +88,22 @@ Each entry: what we chose, why, and the number or problem behind it.
   - It never gave the LTV numbers (85, 80 and 75 per cent), only said they are "in a table", because the table chunk was not in the top 5.
   - The citation check passed both quotes, because it checks that the quote is real, not that the answer's own sentences match it. Right page cited also missed it.
 - **Caveat:** all settings (keyword weighting, reranker, the -6 cut-off) were chosen by looking at these 20 questions, so the scores are likely too optimistic. The 10 locked questions are the honest test. "Right page cited" measures where quotes come from, not whether the answer is correct; an LLM judge for faithfulness and relevance is needed.
+
+## Step 15-16: LLM judge and the prompt fix
+- **Judge:** gemma-4-26b-a4b-it, a different model family from the answer model, so it should not share its blind spots. Gemma 4 31B was returning 503 errors. Pass or fail with a one-line reason for faithfulness and relevance, instead of a 1-10 score.
+- **Defensive parsing:** the judge ignores "JSON only" and writes `<thought>...</thought>` first, so `extract_json` skips the thoughts and pulls out the JSON.
+- **Timeout:** the judge thinks for up to about 40 s on long answers, so 30 s timed out every time on t10. Judge calls get 120 s, plus retries with waits of 20, 40 and 80 s for 503 errors.
+- **The first judge run found a labelling mistake of ours:** t20 added a KFS condition that was not in its quotes. We had labelled it faithful.
+- **Prompt fix**, using the tuning set only: every sentence needs a quote; table values are quoted with their header row; "shall" and "must" are never weakened to "may".
+
+| Tuning set (15 answered) | Before | After |
+|---|---|---|
+| Faithful (judge) | 11/15 | 13/15 |
+| Citation pass rate | 22/22 | 27/28 |
+| Wrong refusals | 0/15 | 0/15 |
+| Slowest answer | 6.2 s | 8.2 s |
+
+- **Still failing:** t02 adds an unquoted fact despite the new rule, because a small model does not follow every instruction. t12 never gives the LTV numbers, because the table is not in the top 5 chunks: a search problem.
+- **Trade-off:** stricter quoting made t20 faithful but dropped the processing-fee detail.
+- **Judge vs human, 6 answers:** faithfulness 5/6 agree, relevance 4/6. The judge passed all 15 answers on relevance, so its relevance score is not reported.
+- **Labels are tied to one version of the answers.** Regenerating the answers made 3 of the 6 labels stale.
