@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+from psycopg import sql
+
 from regrag.models import embed_query
 
 
@@ -16,16 +18,14 @@ class Hit:
     score: float  # higher is better
 
 
-def search_vector(conn, query: str, k: int) -> list[Hit]:
+def search_vector(conn, query: str, k: int, table: str = "chunks") -> list[Hit]:
     query_vector = str(embed_query(query))
-    rows = conn.execute(
-        """
+    statement = sql.SQL("""
         SELECT id, document_id, page_start, page_end, section_path, content,
                1 - (embedding <=> %(q)s::vector) AS similarity
-        FROM chunks
+        FROM {table}
         ORDER BY embedding <=> %(q)s::vector
         LIMIT %(k)s
-        """,
-        {"q": query_vector, "k": k},
-    ).fetchall()
+    """).format(table=sql.Identifier(table))  # quoted safely: never pasted in as raw SQL
+    rows = conn.execute(statement, {"q": query_vector, "k": k}).fetchall()
     return [Hit(*row) for row in rows]
