@@ -55,3 +55,26 @@ Each entry: what we chose, why, and the number or problem behind it.
 
 - **What broke:** fusion lost t05 (paragraph 36D). It was 1st and 2nd in keyword search but missing from vector search's top 20, so it fused to 8th. Chunks that both searches ranked moderately beat it. This is the known weakness of RRF: it rewards agreement. A reranker that reads each chunk with the question should fix it (v2).
 - **Honest read:** v1 beats v0 on MRR and ties keyword-only on Recall@10, but 15 questions are too few to rank keyword-only and hybrid. Hybrid is kept because everyday wording (vector's strength) and exact numbers (keyword's strength) both appear in real questions.
+
+## Task 6: Reranker (v2)
+- **v2:** vector top 20 + keyword top 20, fused and deduplicated (about 29 candidates), then reordered by a cross-encoder, then top 5.
+- **Why a cross-encoder:** both searches turn the question and the chunk into numbers or words *separately*, then compare. A cross-encoder reads them *together*, so it can judge whether the chunk answers the question. It is too slow to run on every chunk, so it only reorders candidates.
+
+| Reranker, tuning set (15) | Pool | R@5 | MRR | Median time |
+|---|---|---|---|---|
+| ms-marco-MiniLM-L-6-v2 | 10+10 | 1.0 | 0.967 | 627 ms |
+| ms-marco-MiniLM-L-6-v2 | 20+20 | 1.0 | 0.967 | 923 ms |
+| bge-reranker-base | 10+10 | 1.0 | 0.911 | 2,214 ms |
+| bge-reranker-base | 20+20 | 1.0 | 0.911 | 3,825 ms |
+
+- **Chosen: MiniLM, pool 20+20.** The bigger model was slower and worse here. The pools scored the same; 20 was kept for headroom on unseen questions, as it costs 0.3 s against a 6 s budget. Cost if wrong: 0.3 s per query.
+- **36D (t05) is back at rank 1.** The reranker read "36D" in both the question and the chunk, which neither fast search could combine.
+- **Latency:** the reranker is now about 90% of search time.
+
+| Version, tuning set (15) | R@1 | R@5 | MRR |
+|---|---|---|---|
+| v0 vector | 0.733 | 0.867 | 0.786 |
+| v1 hybrid | 0.733 | 0.933 | 0.842 |
+| v2 hybrid + reranker | 0.933 | 1.0 | 0.967 |
+
+- **Only question not ranked first:** t03 (PCE limit). Rank 1 is page 45, which also discusses PCE limits (20 per cent of Tier 1 capital); the gold page 43 is second.

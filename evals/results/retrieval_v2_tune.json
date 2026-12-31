@@ -1,0 +1,271 @@
+{
+ "version": "v2",
+ "set": "tune",
+ "date": "2026-12-31T18:41:17",
+ "commit": "2cd1534",
+ "overall": {
+  "n": 15,
+  "recall@1": 0.933,
+  "recall@5": 1.0,
+  "recall@10": 1.0,
+  "mrr": 0.967
+ },
+ "by_type": {
+  "everyday": {
+   "n": 3,
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0
+  },
+  "exact": {
+   "n": 5,
+   "recall@1": 0.8,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.9
+  },
+  "multi": {
+   "n": 3,
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0
+  },
+  "table": {
+   "n": 4,
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0
+  }
+ },
+ "median_ms": 947.3,
+ "questions": [
+  {
+   "id": "t01",
+   "type": "exact",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "irac:9-10",
+    "irac:10-10",
+    "irac:14-15",
+    "irac:11-11",
+    "irac:18-19"
+   ]
+  },
+  {
+   "id": "t02",
+   "type": "exact",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "credit-facilities:47-47",
+    "credit-facilities:30-31",
+    "credit-facilities:36-37",
+    "credit-facilities:37-37",
+    "credit-facilities:24-25"
+   ]
+  },
+  {
+   "id": "t03",
+   "type": "exact",
+   "recall@1": 0.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 0.5,
+   "top5": [
+    "credit-facilities:45-45",
+    "credit-facilities:43-44",
+    "credit-facilities:43-43",
+    "credit-facilities:44-44",
+    "credit-facilities:44-45"
+   ]
+  },
+  {
+   "id": "t04",
+   "type": "exact",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "responsible-business-conduct:26-26",
+    "responsible-business-conduct:17-17",
+    "responsible-business-conduct:17-18",
+    "credit-facilities:37-37",
+    "responsible-business-conduct:8-8"
+   ]
+  },
+  {
+   "id": "t05",
+   "type": "exact",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "irac:15-15",
+    "irac:10-10",
+    "irac:16-17",
+    "irac:15-16",
+    "irac:19-20"
+   ]
+  },
+  {
+   "id": "t06",
+   "type": "table",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "irac:12-12",
+    "irac:12-12",
+    "irac:11-11",
+    "irac:19-20",
+    "irac:12-12"
+   ]
+  },
+  {
+   "id": "t07",
+   "type": "table",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "credit-facilities:31-31",
+    "credit-facilities:31-31",
+    "credit-facilities:29-30",
+    "credit-facilities:47-47",
+    "credit-facilities:32-32"
+   ]
+  },
+  {
+   "id": "t08",
+   "type": "table",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "irac:11-11",
+    "credit-facilities:49-49",
+    "irac:11-11",
+    "credit-facilities:41-41",
+    "credit-facilities:38-38"
+   ]
+  },
+  {
+   "id": "t09",
+   "type": "table",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "irac:13-13",
+    "irac:18-18",
+    "irac:21-21",
+    "irac:13-13",
+    "irac:8-9"
+   ]
+  },
+  {
+   "id": "t10",
+   "type": "multi",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "irac:19-20",
+    "irac:11-11",
+    "irac:22-22",
+    "irac:19-19",
+    "irac:21-22"
+   ]
+  },
+  {
+   "id": "t11",
+   "type": "multi",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "irac:22-22",
+    "irac:19-20",
+    "irac:21-21",
+    "irac:21-22",
+    "irac:11-11"
+   ]
+  },
+  {
+   "id": "t12",
+   "type": "multi",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "responsible-business-conduct:23-23",
+    "credit-facilities:31-31",
+    "credit-facilities:29-30",
+    "credit-facilities:32-32",
+    "responsible-business-conduct:21-21"
+   ]
+  },
+  {
+   "id": "t18",
+   "type": "everyday",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "responsible-business-conduct:24-24",
+    "responsible-business-conduct:24-24",
+    "credit-facilities:30-31",
+    "responsible-business-conduct:22-22",
+    "credit-facilities:29-29"
+   ]
+  },
+  {
+   "id": "t19",
+   "type": "everyday",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "responsible-business-conduct:18-19",
+    "responsible-business-conduct:19-19",
+    "responsible-business-conduct:22-22",
+    "responsible-business-conduct:24-24",
+    "responsible-business-conduct:8-8"
+   ]
+  },
+  {
+   "id": "t20",
+   "type": "everyday",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "credit-facilities:18-19",
+    "responsible-business-conduct:13-14",
+    "responsible-business-conduct:7-8",
+    "responsible-business-conduct:13-13",
+    "credit-facilities:26-26"
+   ]
+  }
+ ]
+}
