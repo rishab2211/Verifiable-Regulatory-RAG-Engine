@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     llm_base_url: str
     llm_model: str
     llm_api_key: str = ""
-    refusal_threshold: float = 0.0  # placeholder; tuned later
+    refusal_threshold: float = -6.0  # tuned on the tuning set: refuses no answerable question
 
 
 settings = Settings()

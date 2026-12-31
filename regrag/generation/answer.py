@@ -4,6 +4,8 @@ from collections.abc import Callable
 
 from pydantic import ValidationError
 
+from regrag.config import settings
+
 from regrag.generation.prompts import build_messages
 from regrag.generation.schema import Answer, Citation, ModelAnswer
 from regrag.generation.verify import find_page
@@ -21,10 +23,14 @@ def get_pages(conn, document_id: str, first: int, last: int) -> dict[int, str]:
     ).fetchall()
     return dict(rows)
 
+def should_refuse(hits: list, threshold: float) -> bool:
+    """Refuse when nothing was found, or even the best chunk scores below the cut-off."""
+    return not hits or hits[0].score < threshold
+
 
 def answer_question(conn, question: str, ask_model: Callable = ask_json) -> Answer:
     hits = retrieve(conn, question, version="v2", top_n=5)
-    if not hits:
+    if should_refuse(hits, settings.refusal_threshold):
         return Answer(status="not_found", answer=NOT_FOUND_TEXT, citations=[])
 
     # 1. Ask the model; if its reply does not fit our shape, ask once more.
