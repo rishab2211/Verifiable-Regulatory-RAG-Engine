@@ -14,3 +14,16 @@ class ModelAnswer(BaseModel):
     status: Literal["answered", "not_found"]
     answer: str
     citations: list[ModelCitation]
+
+
+class Citation(BaseModel):
+    document_id: str
+    page: int
+    quote: str
+
+
+class Answer(BaseModel):
+    status: Literal["answered", "not_found"]
+    answer: str
+    citations: list[Citation]
+    dropped: int = 0  # how many of the model's citations failed the check
