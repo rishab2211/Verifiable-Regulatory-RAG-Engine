@@ -21,14 +21,29 @@ from regrag.judge import judge
 
 # Human verdicts: (faithful, relevant). t20 was relabelled after the judge
 # pointed out an unquoted claim we had missed.
+# HUMAN_LABELS = {
+#     "t02": (False, True),
+#     "t06": (True, True),
+#     "t08": (False, True),
+#     "t10": (False, False),
+#     "t12": (False, False),
+#     "t20": (False, True),
+# }
+
+
+# Human verdicts (faithful, relevant) for the answers produced by the prompt
+# in commit f530df6. Labels belong to one version of the answers: relabel
+# whenever the answers are regenerated.
 HUMAN_LABELS = {
-    "t02": (False, True),
+    "t02": (False, True),   # adds "can fix more conservative limits" without a quote
     "t06": (True, True),
-    "t08": (False, True),
-    "t10": (False, False),
-    "t12": (False, False),
-    "t20": (False, True),
+    "t08": (False, True),   # the quote showing 1.25 was dropped by the checker
+    "t10": (False, False),  # applies an all-NBFC rule to NBFC-BL; never gives the 10%
+    "t12": (True, False),   # every claim quoted, but no LTV numbers
+    "t20": (True, True),
 }
+
+
 SECONDS_BETWEEN_CALLS = 4
 
 def judge_with_retries(question: str, answer: str, quotes: list[str]):
