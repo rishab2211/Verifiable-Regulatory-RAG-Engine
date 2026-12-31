@@ -11,7 +11,8 @@ class Settings(BaseSettings):
     llm_model: str
     judge_model: str = "gemma-4-26b-a4b-it"  # a different model family form llm_model, so different blind spots
     llm_api_key: str = ""
-    refusal_threshold: float = -6.0  # tuned on the tuning set: refuses no answerable question
+    refusal_threshold: float = -6.0   # tuned on the tuning set: refuses no answerable question
+    default_tenant: str = "demo"  # used by scripts and evals; a real API would take it from the login
 
 
 
