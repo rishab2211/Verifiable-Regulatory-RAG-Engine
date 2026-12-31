@@ -4,6 +4,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from openai import APIError
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -12,18 +13,13 @@ from regrag.generation.answer import answer_question
 from regrag.generation.schema import Answer
 
 app = FastAPI(title="Verifiable Regulatory RAG")
-STATIC = Path(__file__).parent / "static"
+WEB_DIST = Path(__file__).parent.parent / "web" / "dist"  # the built React app
 PDFS = Path("corpus/pdfs")
 
 
 class Query(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)  # "   " becomes "" and fails min_length
     question: str = Field(min_length=3, max_length=500)
-
-
-@app.get("/")
-def index() -> FileResponse:
-    return FileResponse(STATIC / "index.html")
 
 
 @app.get("/health")
@@ -47,3 +43,9 @@ def pdf(document_id: str) -> FileResponse:
     if row is None or not (PDFS / row[0]).is_file():
         raise HTTPException(404, "There is no PDF for this document.")
     return FileResponse(PDFS / row[0], media_type="application/pdf")
+
+
+# After `npm run build`, FastAPI also serves the React app, so a demo needs one server.
+# Mounted last, so /query, /pdf and /health above are matched first.
+if WEB_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="web")
