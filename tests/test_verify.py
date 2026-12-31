@@ -29,3 +29,17 @@ def test_finds_the_right_page_in_a_range():
 
 def test_normalise():
     assert normalise("  A |  B\n---|C  ") == "a b c"
+
+
+
+def test_quote_across_a_page_break_is_found_on_its_first_page():
+    pages = {
+        19: "hire purchase / leased asset which has been renegotiated or",
+        20: "rescheduled as referred to in sub-paragraph 43(2) shall be a sub-standard asset.",
+    }
+    assert find_page("which has been renegotiated or rescheduled as referred to", pages) == 19
+
+
+def test_pages_that_are_not_next_to_each_other_are_not_joined():
+    pages = {3: "the start of a", 7: "sentence that never existed"}
+    assert find_page("the start of a sentence that never existed", pages) is None

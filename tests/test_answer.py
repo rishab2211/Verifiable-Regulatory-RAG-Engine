@@ -31,11 +31,21 @@ def test_invented_quote_is_dropped_and_answer_refused():
     assert a.dropped == 1
 
 
-def test_source_number_that_does_not_exist_is_dropped():
-    a = answer_with('{"status": "answered", "answer": "x", '
+def test_real_quote_with_wrong_source_number_is_still_found():
+    # The model mislabelled the source (there is no source 9), but the quote is real.
+    a = answer_with('{"status": "answered", "answer": "30 per cent.", '
                     '"citations": [{"source": 9, "quote": "One to three years | 30"}]}')
+    assert a.status == "answered"
+    assert (a.citations[0].document_id, a.citations[0].page) == ("irac", 12)
+
+
+def test_quote_from_a_page_we_did_not_retrieve_is_rejected():
+    # This sentence is real (credit-facilities page 47), but none of the 5 chunks
+    # retrieved for the doubtful-asset question contain it.
+    a = answer_with('{"status": "answered", "answer": "x", "citations": [{"source": 1, '
+                    '"quote": "There shall be a ceiling of ₹1 crore per borrower for financing '
+                    'subscription to Initial Public Offer (IPO)."}]}')
     assert a.status == "not_found"
-    assert a.dropped == 1
 
 
 def test_model_saying_not_found_is_respected():
@@ -64,3 +74,11 @@ def test_one_bad_quote_refuses_the_whole_answer():
     assert a.status == "not_found"
     assert a.citations == []
     assert a.dropped_quotes == ["This sentence is not in the document at all"]
+
+
+
+def test_disagreement_flag_reaches_the_user():
+    a = answer_with('{"status": "answered", "answer": "Sources disagree.", "sources_disagree": true, '
+                    '"citations": [{"source": 1, "quote": "One to three years | 30"}]}')
+    assert a.status == "answered"
+    assert a.sources_disagree is True

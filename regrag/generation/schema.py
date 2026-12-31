@@ -14,6 +14,7 @@ class ModelAnswer(BaseModel):
     status: Literal["answered", "not_found"]
     answer: str
     citations: list[ModelCitation]
+    sources_disagree: bool = False  # true when sources give different values for the same thing
 
 
 class Citation(BaseModel):
@@ -29,3 +30,4 @@ class Answer(BaseModel):
     citations: list[Citation]
     dropped: int = 0  # how many of the model's citations failed the check
     dropped_quotes: list[str] = []  # the quotes that failed the check, for debugging
+    sources_disagree: bool = False

@@ -27,6 +27,19 @@ def get_title(conn, document_id: str) -> str:
     row = conn.execute("SELECT title FROM documents WHERE id = %s", (document_id,)).fetchone()
     return row[0]
 
+def locate_quote(conn, quote: str, hits: list, source: int):
+    """Find the retrieved chunk whose pages contain the quote: the model's named source first,
+    then the others, because models sometimes label a real quote with the wrong source number.
+    Returns (hit, page), or None if no retrieved page contains it."""
+    order = list(hits)
+    if 1 <= source <= len(hits):
+        order.insert(0, order.pop(source - 1))  # move the named source to the front
+    for hit in order:
+        page = find_page(quote, get_pages(conn, hit.document_id, hit.page_start, hit.page_end))
+        if page is not None:
+            return hit, page
+    return None
+
 def should_refuse(hits: list, threshold: float) -> bool:
     """Refuse when nothing was found, or even the best chunk scores below the cut-off."""
     return not hits or hits[0].score < threshold
@@ -53,19 +66,16 @@ def answer_question(conn, question: str, ask_model: Callable = ask_json) -> Answ
     citations: list[Citation] = []
     dropped_quotes: list[str] = []
     for c in model_answer.citations:
-        if c.source > len(hits):
+        found = locate_quote(conn, c.quote, hits, c.source)
+        if found is None:
             dropped_quotes.append(c.quote)
             continue
-        hit = hits[c.source - 1]  # source 1 is hits[0]
-        pages = get_pages(conn, hit.document_id, hit.page_start, hit.page_end)
-        page = find_page(c.quote, pages)
-        if page is None:
-            dropped_quotes.append(c.quote)
-            continue
-        citations.append(Citation(document_id=hit.document_id, title=get_title(conn, hit.document_id), page=page, quote=c.quote))
+        hit, page = found
+        citations.append(Citation(document_id=hit.document_id, title=get_title(conn, hit.document_id),
+                                  page=page, quote=c.quote))
 
     # 3. Every claim needs proof: if any quote failed, or none survived, show nothing.
     if dropped_quotes or not citations:
         return Answer(status="not_found", answer=NOT_FOUND_TEXT, citations=[],
                       dropped=len(dropped_quotes), dropped_quotes=dropped_quotes)
-    return Answer(status="answered", answer=model_answer.answer, citations=citations)
+    return Answer(status="answered", answer=model_answer.answer, citations=citations, sources_disagree=model_answer.sources_disagree)

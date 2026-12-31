@@ -83,14 +83,17 @@ def main() -> None:
           f"Relevant: {sum(r['relevant'] for r in rows)}/{n}")
 
     # Does the judge agree with the human?
+    labelled = [r for r in rows if r["id"] in HUMAN_LABELS]
     agree = 0
-    for r in rows:
-        if r["id"] in HUMAN_LABELS:
-            same = (r["faithful"], r["relevant"]) == HUMAN_LABELS[r["id"]]
-            agree += same
-            print(f"  {r['id']}: judge {(r['faithful'], r['relevant'])}  "
-                  f"human {HUMAN_LABELS[r['id']]}  {'agree' if same else 'DISAGREE'}")
-    print(f"Agreement with human labels: {agree}/{len(HUMAN_LABELS)}")
+    for r in labelled:
+        same = (r["faithful"], r["relevant"]) == HUMAN_LABELS[r["id"]]
+        agree += same
+        print(f"  {r['id']}: judge {(r['faithful'], r['relevant'])}  "
+              f"human {HUMAN_LABELS[r['id']]}  {'agree' if same else 'DISAGREE'}")
+    if labelled:
+        print(f"Agreement with human labels: {agree}/{len(labelled)}")
+    else:
+        print("No human labels for this set: judge results are unchecked.")
 
     Path(f"evals/results/judge_{args.set}.json").write_text(json.dumps(rows, indent=1))
 

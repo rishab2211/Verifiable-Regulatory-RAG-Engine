@@ -1,0 +1,280 @@
+{
+ "set": "locked",
+ "date": "2027-01-01T04:47:22",
+ "summary": {
+  "correct_refusals": "2/2",
+  "wrong_refusals": "0/8",
+  "citation_pass_rate": "20/20",
+  "gold_page_cited": "8/8"
+ },
+ "questions": [
+  {
+   "id": "l01",
+   "type": "exact",
+   "answerable": true,
+   "status": "answered",
+   "answer": "No, an NBFC shall not lend against its own shares as stated in source 1: \"The NBFC shall not lend against its own shares.\"",
+   "seconds": 2.9,
+   "kept": 1,
+   "dropped": 0,
+   "gold_page_cited": true,
+   "citations": [
+    {
+     "document_id": "credit-facilities",
+     "title": "NBFC \u2013 Credit Facilities Directions, 2025",
+     "page": 47,
+     "quote": "The NBFC shall not lend against its own shares."
+    }
+   ],
+   "dropped_quotes": [],
+   "sources_disagree": false
+  },
+  {
+   "id": "l02",
+   "type": "exact",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Yes, the rate of interest must be an annualized rate so that the borrower is aware of the exact rates charged to the account, as stated: \"The rate of interest must be annualised rate so that the borrower is aware of the exact rates that would be charged to the account.\"",
+   "seconds": 1.85,
+   "kept": 1,
+   "dropped": 0,
+   "gold_page_cited": true,
+   "citations": [
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 9,
+     "quote": "The rate of interest must be annualised rate so that the borrower is aware of the exact rates that would be charged to the account."
+    }
+   ],
+   "dropped_quotes": [],
+   "sources_disagree": false
+  },
+  {
+   "id": "l03",
+   "type": "table",
+   "answerable": true,
+   "status": "answered",
+   "answer": "For an NBFC-UL, individual housing loans are subject to a provision rate of 0.25 per cent.",
+   "seconds": 2.06,
+   "kept": 3,
+   "dropped": 0,
+   "gold_page_cited": true,
+   "citations": [
+    {
+     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
+     "page": 23,
+     "quote": "| Category of Assets | Rate of Provision |"
+    },
+    {
+     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
+     "page": 23,
+     "quote": "| Individual housing loans and loans to Small and Micro Enterprises (SMEs) | 0.25 per cent |"
+    },
+    {
+     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
+     "page": 23,
+     "quote": "58. An NBFC-UL shall maintain provisions in respect of 'standard' assets at the following rates for the funded amount outstanding:"
+    }
+   ],
+   "dropped_quotes": [],
+   "sources_disagree": false
+  },
+  {
+   "id": "l04",
+   "type": "table",
+   "answerable": true,
+   "status": "answered",
+   "answer": "An applicable NBFC-BL must move to the > 90 days NPA norm by March 31, 2026.",
+   "seconds": 2.05,
+   "kept": 2,
+   "dropped": 0,
+   "gold_page_cited": true,
+   "citations": [
+    {
+     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
+     "page": 19,
+     "quote": "44. The period of more than 180 days for NPA classification as in paragraph 43 stands changed to the overdue period of more than 90 days for applicable NBFCs with the following glide path:"
+    },
+    {
+     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
+     "page": 19,
+     "quote": "| > 90 days         | By March 31, 2026 |"
+    }
+   ],
+   "dropped_quotes": [],
+   "sources_disagree": false
+  },
+  {
+   "id": "l05",
+   "type": "multi",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Penalty, if charged, for non-compliance of material terms and conditions of loan contract by the borrower shall be treated as 'penal charges' and shall not be levied in the form of 'penal interest' that is added to the rate of interest charged on the advances [3]. There shall be no capitalisation of penal charges, i.e., no further interest computed on such charges [3]. Additional / fresh penal charges shall not be levied on the earlier outstanding amount of penal charges [5]. The quantum of penal charges shall be reasonable and commensurate with the non-compliance of material terms and conditions of loan contract without being discriminatory within a particular loan / product category [5]. The penal charges in case of loans sanctioned to 'individual borrowers, for purposes other than business', shall not be higher than the penal charges applicable to non-individual borrowers for similar non-compliance of material terms and conditions [1]. The quantum and reason for penal charges shall be clearly disclosed by the NBFC to the customers upfront in the loan agreement and Most Important Terms & Conditions/ Key Fact Statement as applicable, in addition to being displayed on the NBFC's website under Interest rates and Service Charges [1].",
+   "seconds": 2.88,
+   "kept": 6,
+   "dropped": 0,
+   "gold_page_cited": true,
+   "citations": [
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 13,
+     "quote": "Penalty, if charged, for non-compliance of material terms and conditions of loan contract by the borrower shall be treated as 'penal charges' and shall not be levied in the form of 'penal interest' that is added to the rate of interest charged on the advances."
+    },
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 13,
+     "quote": "There shall be no capitalisation of penal charges, i.e., no further interest computed on such charges."
+    },
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 14,
+     "quote": "Additional / fresh penal charges shall not be levied on the earlier outstanding amount of penal charges."
+    },
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 14,
+     "quote": "The quantum of penal charges shall be reasonable and commensurate with the non-compliance of material terms and conditions of loan contract without being discriminatory within a particular loan / product category."
+    },
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 15,
+     "quote": "The penal charges in case of loans sanctioned to 'individual borrowers, for purposes other than business', shall not be higher than the penal charges applicable to non-individual borrowers for similar non-compliance of material terms and conditions."
+    },
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 15,
+     "quote": "The quantum and reason for penal charges shall be clearly disclosed by the NBFC to the customers upfront in the loan agreement and Most Important Terms & Conditions/ Key Fact Statement as applicable, in addition to being displayed on the NBFC's website under Interest rates and Service Charges."
+    }
+   ],
+   "dropped_quotes": [],
+   "sources_disagree": false
+  },
+  {
+   "id": "l06",
+   "type": "multi",
+   "answerable": true,
+   "status": "answered",
+   "answer": "An NBFC may consider the DLG for determining provisions under the Expected Credit Loss framework across all stages, subject to requirements like the DLG arrangement being integral to the contractual terms and not recognized separately. Furthermore, upon every event of invocation of DLG, an NBFC shall recompute their ECL provisioning requirements across stages, after duly adjusting for the reduced DLG cover. Regarding the cap on DLG cover, an NBFC shall ensure that the total amount of DLG cover on any outstanding portfolio specified upfront shall not exceed five per cent of the total amount disbursed out of that loan portfolio at any given time, and in implicit guarantee arrangements, the DLG Provider shall not bear performance risk of more than the equivalent amount of five per cent of the underlying loan portfolio.",
+   "seconds": 2.67,
+   "kept": 3,
+   "dropped": 0,
+   "gold_page_cited": true,
+   "citations": [
+    {
+     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
+     "page": 15,
+     "quote": "36A. For loan portfolios covered by Default Loss Guarantee (DLG) arrangements in terms of Chapter III of the Reserve Bank of India (Non-Banking Financial Companies - Credit Facilities) Directions, 2025 and Part B of the Reserve Bank of India (Non-Banking Financial Companies - Transfer and Distribution of Credit Risk) Directions, 2025 both dated November 28, 2025, an NBFC may consider the DLG for determining provisions under the Expected Credit Loss framework across all stages, subject to the requirements as laid down under Indian Accounting Standards, which inter alia require the DLG arrangement to be integral to the contractual terms of the loan and the DLG not being recognised separately."
+    },
+    {
+     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
+     "page": 15,
+     "quote": "36C. Since upon every event of invocation of DLG, the DLG cover reduces to the extent of invocation, an NBFC shall recompute their ECL provisioning requirements across stages, after duly adjusting for the reduced DLG cover.]"
+    },
+    {
+     "document_id": "credit-facilities",
+     "title": "NBFC \u2013 Credit Facilities Directions, 2025",
+     "page": 24,
+     "quote": "(1) An NBFC shall ensure that the total amount of DLG cover on any outstanding portfolio which is specified upfront shall not exceed five per cent of the total amount disbursed out of that loan portfolio at any given time. In case of implicit guarantee arrangements, the DLG Provider shall not bear performance risk of more than the equivalent amount of five per cent of the underlying loan portfolio."
+    }
+   ],
+   "dropped_quotes": [],
+   "sources_disagree": false
+  },
+  {
+   "id": "l07",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "not_found",
+   "answer": "Not found in these documents.",
+   "seconds": 2.45,
+   "kept": 0,
+   "dropped": 0,
+   "gold_page_cited": false,
+   "citations": [],
+   "dropped_quotes": [],
+   "sources_disagree": false
+  },
+  {
+   "id": "l08",
+   "type": "unanswerable",
+   "answerable": false,
+   "status": "not_found",
+   "answer": "Not found in these documents.",
+   "seconds": 1.65,
+   "kept": 0,
+   "dropped": 0,
+   "gold_page_cited": false,
+   "citations": [],
+   "dropped_quotes": [],
+   "sources_disagree": false
+  },
+  {
+   "id": "l09",
+   "type": "everyday",
+   "answerable": true,
+   "status": "answered",
+   "answer": "An NBFC shall not discriminate in extending products and facilities, including loan facilities, to physically / visually challenged applicants on grounds of disability.",
+   "seconds": 2.05,
+   "kept": 1,
+   "dropped": 0,
+   "gold_page_cited": true,
+   "citations": [
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 10,
+     "quote": "An NBFC shall not discriminate in extending products and facilities, including loan facilities, to physically / visually challenged applicants on grounds of disability."
+    }
+   ],
+   "dropped_quotes": [],
+   "sources_disagree": false
+  },
+  {
+   "id": "l10",
+   "type": "everyday",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Calling a borrower late at night for recovery is not allowed. For regular loans, calling the borrower before 8:00 a.m. and after 7:00 p.m. for the recovery of overdue loans is considered an act of intimidation or harassment, though these specific timing directions do not apply to microfinance loans. For microfinance loans, persistently calling the borrower and/or calling the borrower before 9:00 a.m. and after 6:00 p.m. is deemed a harsh and prohibited recovery practice.",
+   "seconds": 2.88,
+   "kept": 3,
+   "dropped": 0,
+   "gold_page_cited": true,
+   "citations": [
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 28,
+     "quote": "The NBFC shall strictly ensure that it or its agents do not resort to intimidation or harassment of any kind, either verbal or physical, against any person in their debt collection efforts, including acts intended to humiliate publicly or intrude upon the privacy of the debtors' family members, referees and friends, sending inappropriate messages either on mobile or through social media, making threatening and/ or anonymous calls, persistently calling the borrower and/ or calling the borrower before 8:00 a.m. and after 7:00 p.m. for recovery of overdue loans, making false and misleading representations, etc."
+    },
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 29,
+     "quote": "These directions shall not be applicable to microfinance loans."
+    },
+    {
+     "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
+     "page": 27,
+     "quote": "Without limiting the general application of the foregoing, following practices shall be deemed as harsh: (1) Use of threatening or abusive language (2) Persistently calling the borrower and/ or calling the borrower before 9:00 a.m. and after 6:00 p.m."
+    }
+   ],
+   "dropped_quotes": [],
+   "sources_disagree": false
+  }
+ ]
+}

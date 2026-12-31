@@ -1,0 +1,58 @@
+[
+ {
+  "id": "l01",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the content of the provided quote without adding any external information.",
+  "relevant": true,
+  "relevant_reason": "The answer directly and concisely responds to the question asked."
+ },
+ {
+  "id": "l02",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the content and reasoning provided in the cited quote.",
+  "relevant": true,
+  "relevant_reason": "The answer directly addresses whether the interest rate must be annualized as requested by the question."
+ },
+ {
+  "id": "l03",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the provision rate for individual housing loans as stated in the provided quotes.",
+  "relevant": true,
+  "relevant_reason": "The answer directly provides the specific provision rate requested by the question."
+ },
+ {
+  "id": "l04",
+  "faithful": true,
+  "faithful_reason": "The answer accurately reflects the deadline and the change in NPA classification period provided in the quotes.",
+  "relevant": true,
+  "relevant_reason": "The answer directly provides the specific date requested by the question."
+ },
+ {
+  "id": "l05",
+  "faithful": true,
+  "faithful_reason": "Every claim made in the answer is directly supported by the provided quotes without any additions or alterations.",
+  "relevant": true,
+  "relevant_reason": "The answer provides the rules for penal charges and specifies exactly where they must be disclosed, addressing both parts of the question."
+ },
+ {
+  "id": "l06",
+  "faithful": true,
+  "faithful_reason": "All claims made in the answer are directly supported by the provided quotes.",
+  "relevant": true,
+  "relevant_reason": "The answer directly addresses both the provisioning method and the cap on DLG cover as requested in the question."
+ },
+ {
+  "id": "l09",
+  "faithful": true,
+  "faithful_reason": "The answer is a direct quote from the provided text and does not add or alter any information.",
+  "relevant": true,
+  "relevant_reason": "The answer directly addresses the user's question regarding discrimination against visually impaired applicants."
+ },
+ {
+  "id": "l10",
+  "faithful": true,
+  "faithful_reason": "All claims regarding the specific time restrictions for regular and microfinance loans are directly supported by the provided quotes.",
+  "relevant": true,
+  "relevant_reason": "The answer directly addresses the user's question about late-night calls by providing the specific prohibited timeframes for different loan types."
+ }
+]

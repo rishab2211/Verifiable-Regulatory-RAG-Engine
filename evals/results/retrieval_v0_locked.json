@@ -1,0 +1,166 @@
+{
+ "version": "v0",
+ "set": "locked",
+ "date": "2027-01-01T04:45:51",
+ "commit": "cee961f",
+ "overall": {
+  "n": 8,
+  "recall@1": 1.0,
+  "recall@5": 1.0,
+  "recall@10": 1.0,
+  "mrr": 1.0
+ },
+ "by_type": {
+  "everyday": {
+   "n": 2,
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0
+  },
+  "exact": {
+   "n": 2,
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0
+  },
+  "multi": {
+   "n": 2,
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0
+  },
+  "table": {
+   "n": 2,
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0
+  }
+ },
+ "median_ms": 8.6,
+ "questions": [
+  {
+   "id": "l01",
+   "type": "exact",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "credit-facilities:47-47",
+    "credit-facilities:47-47",
+    "credit-facilities:30-31",
+    "credit-facilities:32-33",
+    "credit-facilities:29-29"
+   ]
+  },
+  {
+   "id": "l02",
+   "type": "exact",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "responsible-business-conduct:9-9",
+    "responsible-business-conduct:13-13",
+    "responsible-business-conduct:9-9",
+    "responsible-business-conduct:17-17",
+    "responsible-business-conduct:16-16"
+   ]
+  },
+  {
+   "id": "l03",
+   "type": "table",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "irac:23-24",
+    "irac:23-23",
+    "irac:23-23",
+    "irac:22-22",
+    "irac:19-20"
+   ]
+  },
+  {
+   "id": "l04",
+   "type": "table",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "irac:19-19",
+    "irac:18-18",
+    "irac:21-21",
+    "irac:18-19",
+    "irac:19-19"
+   ]
+  },
+  {
+   "id": "l05",
+   "type": "multi",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "responsible-business-conduct:14-15",
+    "responsible-business-conduct:13-13",
+    "responsible-business-conduct:13-14",
+    "responsible-business-conduct:7-8",
+    "responsible-business-conduct:17-18"
+   ]
+  },
+  {
+   "id": "l06",
+   "type": "multi",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "credit-facilities:24-25",
+    "irac:15-15",
+    "credit-facilities:27-27",
+    "credit-facilities:23-23",
+    "credit-facilities:25-25"
+   ]
+  },
+  {
+   "id": "l09",
+   "type": "everyday",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "responsible-business-conduct:10-10",
+    "credit-facilities:47-47",
+    "credit-facilities:30-31",
+    "responsible-business-conduct:25-25",
+    "credit-facilities:48-48"
+   ]
+  },
+  {
+   "id": "l10",
+   "type": "everyday",
+   "recall@1": 1.0,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "rr": 1.0,
+   "top5": [
+    "responsible-business-conduct:27-28",
+    "responsible-business-conduct:28-29",
+    "responsible-business-conduct:29-29",
+    "responsible-business-conduct:27-27",
+    "credit-facilities:16-17"
+   ]
+  }
+ ]
+}

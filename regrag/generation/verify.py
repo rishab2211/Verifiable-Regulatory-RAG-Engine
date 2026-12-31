@@ -13,11 +13,16 @@ def normalise(text: str) -> str:
 
 
 def find_page(quote: str, pages: dict[int, str]) -> int | None:
-    """Return the page number that contains the quote, or None if no page does."""
+    """Return the page where the quote starts, or None if it is on none of these pages."""
     wanted = normalise(quote)
     if len(wanted) < MIN_QUOTE_CHARS:
         return None
-    for page, text in sorted(pages.items()):
-        if wanted in normalise(text):
+    cleaned = {page: normalise(text) for page, text in pages.items()}
+    for page in sorted(cleaned):
+        if wanted in cleaned[page]:
+            return page
+    # A quote can run over a page break: try each page joined with the NEXT page only.
+    for page in sorted(cleaned):
+        if page + 1 in cleaned and wanted in f"{cleaned[page]} {cleaned[page + 1]}":
             return page
     return None

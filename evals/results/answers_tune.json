@@ -1,11 +1,11 @@
 {
  "set": "tune",
- "date": "2027-01-01T02:16:41",
+ "date": "2027-01-01T04:36:43",
  "summary": {
   "correct_refusals": "5/5",
-  "wrong_refusals": "0/15",
-  "citation_pass_rate": "28/28",
-  "gold_page_cited": "15/15"
+  "wrong_refusals": "1/15",
+  "citation_pass_rate": "26/27",
+  "gold_page_cited": "14/14"
  },
  "questions": [
   {
@@ -13,38 +13,42 @@
    "type": "exact",
    "answerable": true,
    "status": "answered",
-   "answer": "Asset classification is borrower-wise and not facility-wise.",
-   "seconds": 7.11,
+   "answer": "Asset classification must be borrower-wise and not facility-wise.",
+   "seconds": 5.23,
    "kept": 1,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
      "page": 10,
      "quote": "Asset classification shall be borrower-wise and not facility-wise."
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t02",
    "type": "exact",
    "answerable": true,
    "status": "answered",
-   "answer": "There is a ceiling of \u20b91 crore per borrower for financing subscription to Initial Public Offer (IPO), though the NBFC can fix more conservative limits.",
-   "seconds": 7.99,
+   "answer": "There is a ceiling of \u20b91 crore per borrower for NBFC financing of subscription to Initial Public Offer (IPO).",
+   "seconds": 4.4,
    "kept": 1,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "credit-facilities",
+     "title": "NBFC \u2013 Credit Facilities Directions, 2025",
      "page": 47,
-     "quote": "104. There shall be a ceiling of \u20b91 crore per borrower for financing subscription to Initial Public Offer (IPO). The NBFC can fix more conservative limits."
+     "quote": "There shall be a ceiling of \u20b91 crore per borrower for financing subscription to Initial Public Offer (IPO)."
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t03",
@@ -52,18 +56,20 @@
    "answerable": true,
    "status": "answered",
    "answer": "The PCE exposure limit by a single NBFC shall be 50 per cent of the bond issue size.",
-   "seconds": 2.1,
+   "seconds": 3.8,
    "kept": 1,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "credit-facilities",
+     "title": "NBFC \u2013 Credit Facilities Directions, 2025",
      "page": 43,
      "quote": "The PCE exposure limit by a single NBFC shall be 50 per cent of the bond issue size."
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t04",
@@ -71,177 +77,189 @@
    "answerable": true,
    "status": "answered",
    "answer": "There shall be no pre-payment charge levied on microfinance loans.",
-   "seconds": 2.12,
+   "seconds": 2.26,
    "kept": 1,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
      "page": 26,
      "quote": "There shall be no pre-payment charge levied on microfinance loans."
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t05",
    "type": "exact",
    "answerable": true,
-   "status": "answered",
-   "answer": "Paragraph 36D requires that a NBFC shall make an additional specific provision of five percent of the outstanding debt in respect of borrowers, for whom a resolution plan has been implemented in terms of Chapter VI-A of the Reserve Bank of India (Non-Banking Financial Companies - Resolution of Stressed Assets) Directions, 2025.",
-   "seconds": 2.77,
-   "kept": 1,
-   "dropped": 0,
-   "gold_page_cited": true,
-   "citations": [
-    {
-     "document_id": "irac",
-     "page": 15,
-     "quote": "A NBFC shall make an additional specific provision of five percent of the outstanding debt in respect of borrowers, for whom a resolution plan has been implemented in terms of Chapter VI-A of the Reserve Bank of India (Non-Banking Financial Companies - Resolution of Stressed Assets) Directions, 2025."
-    }
+   "status": "not_found",
+   "answer": "Not found in these documents.",
+   "seconds": 2.68,
+   "kept": 0,
+   "dropped": 1,
+   "gold_page_cited": false,
+   "citations": [],
+   "dropped_quotes": [
+    "The additional specific provisions shall be over and above the applicable prudential provisions subject to a ceiling of hundred per cent."
    ],
-   "dropped_quotes": []
+   "sources_disagree": false
   },
   {
    "id": "t06",
    "type": "table",
    "answerable": true,
    "status": "answered",
-   "answer": "For a doubtful asset that has been doubtful for two years (categorized under one to three years), a provision of 30 per cent of the secured portion shall be made.",
-   "seconds": 3.9,
+   "answer": "For a doubtful asset that has been doubtful for one to three years, a provision of 30 per cent of the secured portion must be made, as indicated in the table and instructions.",
+   "seconds": 3.89,
    "kept": 3,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "irac",
-     "page": 12,
-     "quote": "(ii) In addition to (i) above, depending upon the period for which the asset has remained doubtful, provision to the extent of 20 per cent to 50 per cent of the secured portion (i.e. estimated realisable value of the outstanding) shall be made on the following basis:"
-    },
-    {
-     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
      "page": 12,
      "quote": "| One to three years                                           |                        30 |"
     },
     {
      "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
      "page": 12,
      "quote": "| Period for which the asset has been considered as doubtful   |   Provision (in per cent) |"
+    },
+    {
+     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
+     "page": 12,
+     "quote": "(ii) In addition to (i) above, depending upon the period for which the asset has remained doubtful, provision to the extent of 20 per cent to 50 per cent of the secured portion (i.e. estimated realisable value of the outstanding) shall be made on the following basis:"
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t07",
    "type": "table",
    "answerable": true,
    "status": "answered",
-   "answer": "The maximum LTV ratio for a consumption loan of \u20b92 lakh (which is \u2264 \u20b92.5 lakh) is 85 per cent.",
-   "seconds": 2.25,
+   "answer": "The maximum LTV ratio for a consumption loan of \u20b92.5 lakh or less is 85 per cent.",
+   "seconds": 2.02,
    "kept": 3,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "credit-facilities",
+     "title": "NBFC \u2013 Credit Facilities Directions, 2025",
      "page": 31,
-     "quote": "| Total consumption loan amount per borrower   | Maximum LTV ratio   |"
+     "quote": "| Total consumption loan amount per borrower | Maximum LTV ratio |"
     },
     {
      "document_id": "credit-facilities",
+     "title": "NBFC \u2013 Credit Facilities Directions, 2025",
      "page": 31,
-     "quote": "| \u2264 \u20b92.5 lakh                                  | 85 per cent         |"
+     "quote": "| \u2264 \u20b92.5 lakh | 85 per cent |"
     },
     {
      "document_id": "credit-facilities",
+     "title": "NBFC \u2013 Credit Facilities Directions, 2025",
      "page": 31,
-     "quote": "43. The maximum LTV ratio in respect of consumption loans against the eligible collateral shall not exceed LTV ratios as provided in the table below:"
+     "quote": "The maximum LTV ratio in respect of consumption loans against the eligible collateral shall not exceed LTV ratios as provided in the table below:"
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t08",
    "type": "table",
    "answerable": true,
    "status": "answered",
-   "answer": "For CRE project finance exposures in the construction phase, the NBFC shall maintain a general provision rate of 1.25 per cent.",
-   "seconds": 5.74,
-   "kept": 3,
+   "answer": "For CRE project finance exposures in the construction phase, the general provision rate is 1.25 percent.",
+   "seconds": 2.7,
+   "kept": 2,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
      "page": 11,
-     "quote": "For project finance exposures, an NBFC shall maintain a general provision at the following rates for the funded outstanding on a portfolio basis:"
+     "quote": "| | Construction Phase (in per cent) | Operational Phase - after commencement of repayment of interest and principal (in per cent) |"
     },
     {
      "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
      "page": 11,
-     "quote": "|            |   Construction Phase (in per cent) |   Operational Phase - after commencement of repayment of interest and principal (in per cent) |"
-    },
-    {
-     "document_id": "irac",
-     "page": 11,
-     "quote": "| CRE        |                               1.25 |                                                                                          1.00 |"
+     "quote": "| CRE | 1.25 | 1.00 |"
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t09",
    "type": "table",
    "answerable": true,
    "status": "answered",
-   "answer": "When hire charges or lease rentals are overdue for more than 12 months up to 24 months, the provisioning requirement is 10 per cent of the net book value.",
-   "seconds": 4.11,
-   "kept": 1,
+   "answer": "When lease rentals are overdue for more than 12 months up to 24 months, the provision required is 10 per cent of the net book value.",
+   "seconds": 5.06,
+   "kept": 2,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
      "page": 13,
-     "quote": "(ii) | Where hire charges or lease rentals are overdue for more than 12 months up to 24 months | 10 per cent of the net book value"
+     "quote": "| (i) | Where hire charges or lease rentals are overdue up to 12 months | Nil |"
+    },
+    {
+     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
+     "page": 13,
+     "quote": "| (ii) | Where hire charges or lease rentals are overdue for more than 12 months up to 24 months | 10 per cent of the net book value |"
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t10",
    "type": "multi",
    "answerable": true,
    "status": "answered",
-   "answer": "For an NBFC-BL, a sub-standard asset is defined as \"an asset which has been classified as non-performing asset for a period not exceeding 18 months\" or \"an asset, where the terms of the agreement regarding interest and / or principal have been renegotiated or rescheduled or restructured after commencement of operations, until the expiry of one year of satisfactory performance under the renegotiated or rescheduled or restructured terms\". An NBFC shall make provision against sub-standard assets after taking into account the time lag, recognition, realisation of security, and erosion in value.",
-   "seconds": 3.08,
-   "kept": 4,
+   "answer": "For an NBFC-BL, a sub-standard asset is defined as \"an asset which has been classified as non-performing asset for a period not exceeding 18 months\" or \"an asset, where the terms of the agreement regarding interest and / or principal have been renegotiated or rescheduled or restructured after commencement of operations, until the expiry of one year of satisfactory performance under the renegotiated or rescheduled or restructured terms\". Additionally, \"necessary provision shall be made as applicable to such asset till it is upgraded\" when a hire purchase or leased asset has been renegotiated or rescheduled.",
+   "seconds": 3.5,
+   "kept": 3,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "irac",
-     "page": 19,
-     "quote": "Sub-standard asset shall mean either of the following:"
-    },
-    {
-     "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
      "page": 19,
      "quote": "(1) an asset which has been classified as non-performing asset for a period not exceeding 18 months;"
     },
     {
      "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
      "page": 19,
      "quote": "(2) an asset, where the terms of the agreement regarding interest and / or principal have been renegotiated or rescheduled or restructured after commencement of operations, until the expiry of one year of satisfactory performance under the renegotiated or rescheduled or restructured terms."
     },
     {
      "document_id": "irac",
-     "page": 11,
-     "quote": "An NBFC (excluding microfinance loan portfolio of a NBFC-MFI) shall, after taking into account the time lag between an account becoming non-performing, its recognition as such, the realisation of the security and the erosion over time in the value of security charged, make provision against sub-standard assets, doubtful assets and loss assets."
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
+     "page": 20,
+     "quote": "Necessary provision shall be made as applicable to such asset till it is upgraded."
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t11",
@@ -249,52 +267,59 @@
    "answerable": true,
    "status": "answered",
    "answer": "An NBFC-BL shall make provision for standard assets at 0.25 per cent of the outstanding, whereas an NBFC-ML shall make provisions for standard assets at 0.40 per cent of the outstanding.",
-   "seconds": 4.52,
+   "seconds": 4.76,
    "kept": 2,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
      "page": 19,
      "quote": "An NBFC-BL shall make provision for standard assets at 0.25 per cent of the outstanding, which shall not be reckoned for arriving at net NPAs."
     },
     {
      "document_id": "irac",
+     "title": "NBFC \u2013 Income Recognition, Asset Classification and Provisioning Directions, 2025",
      "page": 22,
      "quote": "An NBFC-ML shall make provisions for standard assets at 0.40 per cent of the outstanding, which shall not be reckoned for arriving at net NPAs."
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t12",
    "type": "multi",
    "answerable": true,
    "status": "answered",
-   "answer": "The maximum LTV ratio in respect of consumption loans against the eligible collateral shall not exceed LTV ratios as provided in the table. An NBFC shall declare a reserve price for the gold and silver collateral at the time of auction, which shall not be less than 90 per cent of its current value, and in case auctions fail twice, a reserve price not less than 85 per cent of its current value shall be adopted.",
-   "seconds": 2.04,
+   "answer": "For consumption loans against eligible collateral, the maximum LTV ratio shall not exceed the prescribed limits. Additionally, NBFCs must declare a reserve price for gold and silver collateral at the time of auction that is not less than 90 percent of its current value, which can be reduced to not less than 85 percent if auctions fail twice.",
+   "seconds": 4.72,
    "kept": 3,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "credit-facilities",
+     "title": "NBFC \u2013 Credit Facilities Directions, 2025",
      "page": 31,
      "quote": "The maximum LTV ratio in respect of consumption loans against the eligible collateral shall not exceed LTV ratios as provided in the table below:"
     },
     {
      "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
      "page": 23,
      "quote": "An NBFC shall declare a reserve price for the gold and silver collateral at the time of auction, which shall not be less than 90 per cent of its current value."
     },
     {
      "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
      "page": 23,
      "quote": "Provided that in case auctions fail twice, a reserve price not less than 85 per cent of its current value shall be adopted."
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t13",
@@ -302,12 +327,13 @@
    "answerable": false,
    "status": "not_found",
    "answer": "Not found in these documents.",
-   "seconds": 1.06,
+   "seconds": 1.0,
    "kept": 0,
    "dropped": 0,
    "gold_page_cited": false,
    "citations": [],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t14",
@@ -315,12 +341,13 @@
    "answerable": false,
    "status": "not_found",
    "answer": "Not found in these documents.",
-   "seconds": 5.2,
+   "seconds": 4.74,
    "kept": 0,
    "dropped": 0,
    "gold_page_cited": false,
    "citations": [],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t15",
@@ -328,12 +355,13 @@
    "answerable": false,
    "status": "not_found",
    "answer": "Not found in these documents.",
-   "seconds": 4.41,
+   "seconds": 4.1,
    "kept": 0,
    "dropped": 0,
    "gold_page_cited": false,
    "citations": [],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t16",
@@ -341,12 +369,13 @@
    "answerable": false,
    "status": "not_found",
    "answer": "Not found in these documents.",
-   "seconds": 4.51,
+   "seconds": 4.31,
    "kept": 0,
    "dropped": 0,
    "gold_page_cited": false,
    "citations": [],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t17",
@@ -354,50 +383,55 @@
    "answerable": false,
    "status": "not_found",
    "answer": "Not found in these documents.",
-   "seconds": 4.71,
+   "seconds": 3.89,
    "kept": 0,
    "dropped": 0,
    "gold_page_cited": false,
    "citations": [],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t18",
    "type": "everyday",
    "answerable": true,
    "status": "answered",
-   "answer": "Yes, if an NBFC loses the pledged eligible collateral, the NBFC shall suitably compensate the borrower or legal heirs.",
-   "seconds": 2.06,
+   "answer": "Yes, if an NBFC loses the pledged eligible collateral, the NBFC shall suitably compensate the borrower or legal heir as stated in the regulation: \"In case of loss of the pledged eligible collateral and / or any loss emanating from deterioration or discrepancy in quantity or purity observed during internal audit or otherwise including at the time of return or auction of collateral, an NBFC shall suitably compensate the borrower(s) / legal heir(s).\"",
+   "seconds": 4.93,
    "kept": 1,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
      "page": 24,
      "quote": "In case of loss of the pledged eligible collateral and / or any loss emanating from deterioration or discrepancy in quantity or purity observed during internal audit or otherwise including at the time of return or auction of collateral, an NBFC shall suitably compensate the borrower(s) / legal heir(s)."
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t19",
    "type": "everyday",
    "answerable": true,
    "status": "answered",
-   "answer": "An NBFC shall release all the original movable / immovable property documents and remove charges registered with any registry within a period of 30 days after full repayment/ settlement of the loan account.",
-   "seconds": 5.33,
+   "answer": "An NBFC must release all the original movable or immovable property documents and remove charges registered with any registry within a period of 30 days after full repayment or settlement of the loan account.",
+   "seconds": 5.95,
    "kept": 1,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "responsible-business-conduct",
+     "title": "NBFC \u2013 Responsible Business Conduct Directions, 2025",
      "page": 18,
-     "quote": "35. An NBFC shall release all the original movable / immovable property documents and remove charges registered with any registry within a period of 30 days after full repayment/ settlement of the loan account."
+     "quote": "An NBFC shall release all the original movable / immovable property documents and remove charges registered with any registry within a period of 30 days after full repayment/ settlement of the loan account."
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   },
   {
    "id": "t20",
@@ -405,23 +439,26 @@
    "answerable": true,
    "status": "answered",
    "answer": "Yes, the borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial \"cooling-off period\". An NBFC may retain a reasonable one-time processing fee, if the customer exits the loan during the cooling-off period.",
-   "seconds": 3.9,
+   "seconds": 1.86,
    "kept": 2,
    "dropped": 0,
    "gold_page_cited": true,
    "citations": [
     {
      "document_id": "credit-facilities",
+     "title": "NBFC \u2013 Credit Facilities Directions, 2025",
      "page": 18,
      "quote": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial \"cooling-off period\"."
     },
     {
      "document_id": "credit-facilities",
+     "title": "NBFC \u2013 Credit Facilities Directions, 2025",
      "page": 18,
      "quote": "An NBFC may retain a reasonable one-time processing fee, if the customer exits the loan during the cooling-off period."
     }
    ],
-   "dropped_quotes": []
+   "dropped_quotes": [],
+   "sources_disagree": false
   }
  ]
 }
