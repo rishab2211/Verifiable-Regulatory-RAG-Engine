@@ -1,13 +1,12 @@
 """A second model judges each answer: is it faithful to its quotes, and does it answer the question?"""
 
+import json
 from collections.abc import Callable
 
 from pydantic import BaseModel
 
 from regrag.config import settings
 from regrag.llm import ask_json
-
-import json
 
 
 def extract_json(text: str) -> dict:

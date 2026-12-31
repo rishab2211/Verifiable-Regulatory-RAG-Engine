@@ -5,7 +5,6 @@ from collections.abc import Callable
 from pydantic import ValidationError
 
 from regrag.config import settings
-
 from regrag.generation.prompts import build_messages
 from regrag.generation.schema import Answer, Citation, ModelAnswer
 from regrag.generation.verify import find_page

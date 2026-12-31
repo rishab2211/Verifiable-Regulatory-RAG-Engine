@@ -1,6 +1,7 @@
 """The instructions and context we send to the model."""
 
 from openai.types.chat import ChatCompletionMessageParam
+
 from regrag.retrieval.vector import Hit
 
 SYSTEM_PROMPT = """You answer questions about RBI Master Directions for NBFCs.
