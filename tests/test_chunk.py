@@ -1,4 +1,4 @@
-from regrag.ingest.chunk import chunk_blocks
+from regrag.ingest.chunk import chunk_blocks, chunk_fixed
 from regrag.ingest.parse import Block
 
 
@@ -83,3 +83,32 @@ def test_numbered_paragraph_title_does_not_become_a_section():
     chunks = chunk_blocks(blocks, words)
     assert {c.section_path for c in chunks} == {"C. Provisioning Requirements"}
     assert chunks[0].content.startswith("30. Project Finance")
+
+
+
+
+def test_fixed_chunks_stay_under_size_and_lose_no_words():
+    blocks = [Block("text", "word " * 10, page) for page in range(1, 31)]  # 300 words
+    chunks = chunk_fixed(blocks, words, size=50)
+    assert all(c.token_count <= 50 for c in chunks)
+    assert sum(c.token_count for c in chunks) == 300
+
+
+def test_fixed_chunks_ignore_headings_and_split_tables():
+    blocks = [
+        Block("heading", "A. Definitions", 1),
+        Block("text", "one two", 1),
+        Block("heading", "B. Scope", 1),
+        Block("table", "| a | b | c | d |", 1),
+    ]
+    chunks = chunk_fixed(blocks, words, size=6)
+    assert chunks[0].content == "A. Definitions one two B. Scope"  # crosses a heading
+    # The table is cut in two: no chunk contains the whole table.
+    assert all("| a | b | c | d |" not in c.content for c in chunks)
+    assert chunks[0].section_path == ""  # naive chunks know nothing about sections
+
+
+def test_fixed_chunks_track_their_page_range():
+    blocks = [Block("text", "a b c", 4), Block("text", "d e f", 5)]
+    chunk = chunk_fixed(blocks, words, size=50)[0]
+    assert (chunk.page_start, chunk.page_end) == (4, 5)

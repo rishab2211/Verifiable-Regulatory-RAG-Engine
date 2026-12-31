@@ -83,3 +83,36 @@ def _split_long(text: str, count_tokens: Callable[[str], int], max_tokens: int) 
         current = candidate
     pieces.append(current)
     return pieces
+
+
+def chunk_fixed(
+    blocks: list[Block], count_tokens: Callable[[str], int], size: int = 512
+) -> list[Chunk]:
+    """The naive baseline: cut the text every `size` tokens, ignoring headings and tables."""
+    chunks: list[Chunk] = []
+    words: list[str] = []
+    pages: list[int] = []
+    tokens = 0
+
+    def flush() -> None:
+        nonlocal tokens
+        if words:
+            text = " ".join(words)
+            chunks.append(Chunk(text, min(pages), max(pages), "", count_tokens(text)))
+            words.clear()
+            pages.clear()
+            tokens = 0
+
+    for block in blocks:
+        if TOC_LEADER.search(block.text):
+            continue  # same rule as chunk_blocks, so only the chunking differs
+        for word in block.text.split():
+            n = count_tokens(word)
+            if words and tokens + n > size:
+                flush()
+            words.append(word)
+            pages.append(block.page)
+            tokens += n
+
+    flush()
+    return chunks
