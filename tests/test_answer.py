@@ -21,6 +21,7 @@ def test_real_quote_gets_its_page():
                     '"citations": [{"source": 1, "quote": "One to three years | 30"}]}')
     assert a.status == "answered"
     assert (a.citations[0].document_id, a.citations[0].page) == ("irac", 12)
+    assert "Income Recognition" in a.citations[0].title
 
 
 def test_invented_quote_is_dropped_and_answer_refused():

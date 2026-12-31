@@ -23,6 +23,10 @@ def get_pages(conn, document_id: str, first: int, last: int) -> dict[int, str]:
     ).fetchall()
     return dict(rows)
 
+def get_title(conn, document_id: str) -> str:
+    row = conn.execute("SELECT title FROM documents WHERE id = %s", (document_id,)).fetchone()
+    return row[0]
+
 def should_refuse(hits: list, threshold: float) -> bool:
     """Refuse when nothing was found, or even the best chunk scores below the cut-off."""
     return not hits or hits[0].score < threshold
@@ -58,7 +62,7 @@ def answer_question(conn, question: str, ask_model: Callable = ask_json) -> Answ
         if page is None:
             dropped_quotes.append(c.quote)
             continue
-        citations.append(Citation(document_id=hit.document_id, page=page, quote=c.quote))
+        citations.append(Citation(document_id=hit.document_id, title=get_title(conn, hit.document_id), page=page, quote=c.quote))
 
     # 3. Every claim needs proof: if any quote failed, or none survived, show nothing.
     if dropped_quotes or not citations:

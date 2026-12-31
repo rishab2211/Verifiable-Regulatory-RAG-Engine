@@ -18,6 +18,7 @@ class ModelAnswer(BaseModel):
 
 class Citation(BaseModel):
     document_id: str
+    title : str # shown to the user, so they can judge the source
     page: int
     quote: str
 

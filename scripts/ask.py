@@ -13,4 +13,4 @@ print(f"\nQ: {question}")
 print(f"STATUS: {a.status}   (citations dropped by the checker: {a.dropped})")
 print(f"ANSWER: {a.answer}")
 for c in a.citations:
-    print(f"  [{c.document_id}, page {c.page}] \"{c.quote}\"")
+    print(f"  [{c.title}, {c.document_id}, page {c.page}] \"{c.quote}\"")
